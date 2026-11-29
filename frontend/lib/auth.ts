@@ -145,6 +145,7 @@ export setAuthStore = async ()=>{
         const res = await RefreshToken()
         if(res.error) return Logout()
     }
+    fetchWishlist()
 
     SaveAuthTokens({access, refresh})
 

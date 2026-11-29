@@ -3,6 +3,7 @@ import { BsCartPlus, BsStar, BsStarFill } from 'react-icons/bs';
 import { TbHeartMinus } from "react-icons/tb";
 
 export default function ProductCard(){
+    const {wishlist} = useWishlistStore()
     return (
 							<div  className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow duration-300">
 								<Link href={`/products/${products.slug}`} className="block relative aspect-square overflow-hidden">

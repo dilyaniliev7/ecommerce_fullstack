@@ -5,7 +5,8 @@ export const fetchWishlist = async (): Promise<Record<string,any>> => {
     try {
         const res = await privateApiInstance.get("products/wishlist/")
         const {setStoreWishlist} = useWishlistStore.getState()
-        setStoreWishlist(res.data.map(({product}: any) => product.id)
+        const items = res.data.map(({product}: any)=> product.id)
+        setStoreWishlist(items)
 
         return {error:null, ...res}
 

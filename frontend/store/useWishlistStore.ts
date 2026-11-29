@@ -17,18 +17,18 @@ const stateCreatorFn: StateCreator<WishlistStore, [["zustand/persist", unknown]]
             if (!newState.has(product_id)) newState.add(product_id)
                 return {wishlist: newState}
         }),
-        removeFromStoreWishlist: (product_id: number | string)=>{
+        removeFromStoreWishlist: (product_id: number | string)=>set((state)=>{
             const newState = new Set(state.wishlist)
             if (newState.has(product_id)) newState.delete(product_id)
                 return {wishlist: newState}
-        },
-        setStoreWishlist: (items: Array<number | string>)=>{
-            const newState = new Set()
-            for (const i in items){
+        }),
+        setStoreWishlist: (items: Array<number | string>)=>set(()=>{
+            const newState = new Set<number | string>()
+            for (const i of items){
                 newState.add(i)
             }
             return {wishlist: newState}
-        },
+        }),
 )}
 
 const persistOptions: PersistOptions<WishlistStore, void, unknown> = {

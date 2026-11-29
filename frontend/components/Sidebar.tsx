@@ -2,9 +2,12 @@
 import Link from "next/link"
 import PrivateRouteWrapper from "./PrivateRouteWrapper"
 import { useAuthStore } from "@/store/useAuthStore"
+import { getBackendAbsoluteUrl } from "@/lib/utils"
+import { useWishlistStore } from "@/store/useWishlistStore"
 
 export default function Sidebar() {
 	const {user} = useAuthStore()
+	const {wishlist} = useWishlistStore()
 
 	return (
         <PrivateRouteWrapper>
@@ -25,7 +28,7 @@ export default function Sidebar() {
                         <Link href="/wishlist">
                             <li className="custom-btn text-black w-full relative">
                                 Wishlist
-                                <span className="mx-3 right-3 font-black">3</span>
+                                <span className="mx-3 right-3 font-black">{wishlist.size}</span>
                             </li>
                         </Link>
                         <Link href="/orders">

@@ -6,6 +6,7 @@ import { TbHeartPlus } from "react-icons/tb"
 import NotFound from "@/app/not-found"
 import { getBackendAbsoluteUrl } from "@/lib/utils"
 import { useRef } from "react"
+import { useWishlistStore } from "@/store/useWishlistStore"
 
 export default function ProductDetailPage({ product }: { product: Record<string, any> | null }) {
 
@@ -13,6 +14,8 @@ export default function ProductDetailPage({ product }: { product: Record<string,
     const [variant, setVariant] = useState<Record<string, string>>(product?.variants?.[0] || null)
     const [quantity, setQuantity] = useState(1)
     const thumbnailRef = useRef<HTMLImageElement>(null)
+
+    const {wishlist} = useWishlistStore()
 
 
 
@@ -154,9 +157,15 @@ export default function ProductDetailPage({ product }: { product: Record<string,
 							<button className="custom-btn bg-sky-600 hover:bg-sky-700 gap-3 text-white">
 								Add to Cart <FaCartPlus size={18} />
 							</button>
-							<button className="custom-btn bg-neutral-500 hover:bg-neutral-600 gap-3 text-white">
-								Add to Wishlist <TbHeartPlus size={18} />
-							</button>
+							{
+                                wishlist.has(product.id) ?
+                                    <button onClick={()=> removeFromWishlist(product.id) className="custom-btn bg-rose-600 hover:bg-rose-700 gap-3 text-white">
+                                        Remove From Wishlist <TbHeartMinus size={18} />
+                                    </button>
+                                : <button onClick={()=> addToWishlist(product.id)} className="custom-btn bg-neutral-500 hover:bg-neutral-600 gap-3 text-white">
+								    Add to Wishlist <TbHeartPlus size={18} />
+							      </button>
+							}
 						</div>
 					</div>
 				</div>

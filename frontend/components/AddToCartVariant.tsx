@@ -1,4 +1,5 @@
 "use client"
+import { useWishlistStore } from "@/store/useWishlistStore"
 import { useState, useRef } from "react"
 import { BsCartPlus } from "react-icons/bs";
 import { TbHeartMinus } from "react-icons/tb";
@@ -9,6 +10,8 @@ export default function AddToCartVariant({product}: {product: Record<string, any
     const [isOpen, setIsOpen] = useState(false)
     const [color, setColor] = useState<Record<string, string>>(product?.colors?.[0] || null)
     const [variant, setVariant] = useState<Record<string, string>>(product?.variants?.[0] || null)
+
+    const { wishlist } = useWishlistStore()
 
     useEffect(() => {
         const setOnBlur = (e:any)=>{
@@ -59,9 +62,14 @@ export default function AddToCartVariant({product}: {product: Record<string, any
                         <button className="w-full bg-sky-600 text-white py-1 rounded-md text-sm hover:bg-sky-700">Add to Cart</button>
                 </div>
             </div>
-            <button className="bg-gray-100 hover:bg-rose-100 text-gray-700 hover:text-rose-600 p-2 rounded-full transition-colors">
-               <TbHeartMinus size={20} />
-            </button>
+            {wishlist.has(product.id) ?
+                <button onClick={()=> removeFromWishlist(product.id)} className="bg-gray-700 hover:bg-rose-700 text-white  p-2 rounded-full transition-colors">
+                    <TbHeartMinus size={20} />
+                </button>:
+                <button onClick={()=> addToWishlist(product.id)} className="bg-gray-100 hover:bg-rose-100 text-gray-700 hover:text-rose-600 p-2 rounded-full transition-colors">
+                    <TbHeartPlus size={20} />
+                </button>
+            }
         </div>
     )
 }
