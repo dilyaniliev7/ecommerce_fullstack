@@ -105,8 +105,8 @@ class Variant(models.Model):
 
 
 class Wishlist(models.Model):
-    user = models.ForeignKey(User, on_delete=CASCADE, related_name="wishlist")
-    product = models.ForeignKey(User, on_delete=CASCADE, related_name="product")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="wishlist")
+    product = models.ForeignKey(User, on_delete=models.CASCADE, related_name="product")
 
     class Meta:
         unique_together = ("user", "product")

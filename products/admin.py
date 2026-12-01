@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Procut, Category, Gallery, Specification, Color, Variant
+from .models import Product, Category, Gallery, Specification, Color, Variant
 
 class GalleryInLine(admin.TabularInline):
     model = Gallery
