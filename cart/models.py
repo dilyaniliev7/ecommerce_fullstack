@@ -30,8 +30,8 @@ class Cart(modesl.Model):
 class CartItem(models.Model):
     cart = models.ForeignKey(Cart, on_delete=models.CASCADE, related_name="items")
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
-    variant = models.ForeignKey(Variant, on_delete=models.SET_NULL)
-    color = models.ForeignKey(Color, on_delete=models.SET_NULL)
+    variant = models.ForeignKey(Variant, on_delete=models.SET_NULL, null=True)
+    color = models.ForeignKey(Color, on_delete=models.SET_NULL, null=True)
 
     quantity = models.PositiveIntegerField(default=1)
 

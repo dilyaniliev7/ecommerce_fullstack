@@ -4,7 +4,7 @@ from authentication.serializers import UserModelSerializer
 from products.serializers import ProductSerializer
 
 class CartSerializer(serializers.ModelSerializer):
-    user = UserModelSerializer(readonly=True)
+    user = UserModelSerializer(read_only=True)
 
     class Meta:
         model = Cart
@@ -12,8 +12,8 @@ class CartSerializer(serializers.ModelSerializer):
 
 
 class CartItemSerializer(serializers.ModelSerializer):
-    cart = CartSerializer(readonly=True)
-    product = ProductSerializer(readonly=True)
+    cart = CartSerializer(read_only=True)
+    product = ProductSerializer(read_only=True)
     title = serializers.CharField(read_only=True)
     price = serializers.DecimalField(read_only=True, decimal_places=2, max_digits=16)
     total_price = serializers.DecimalField(read_only=True, decimal_places=2, max_digits=16)
