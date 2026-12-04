@@ -1,5 +1,7 @@
 from django.shortcuts import get_object_or_404
 from rest_framework import generics
+from rest_framework.views import APIView
+from django.db.models import Q
 from rest_framework.permissions import AllowAny
 from .helpers import get_cart
 from products.models import Product, Color, Variant
@@ -23,7 +25,7 @@ class CartItemsListCreateAPIView(generics.ListCreateAPIView):
         serializer = CartItemSerializer(items, many=True)
 
         sub_total = sum(item.price * item.quantity for item in items)
-        shipping = 10
+        shipping = sum(item.product.shipping_ammount * item.quantity for item in item)
         total = sub_total + shipping
 
         return Response({"items": serializer.data, "summary":{"sub_total":sub_total, "shipping": shipping, "total":total}})
@@ -60,7 +62,7 @@ class CartItemsListCreateAPIView(generics.ListCreateAPIView):
 
         if created:
             item.save()
-            return Response({"detail":"Added to cart."})
+            return Response({"detail":"Added to cart."}, status=201)
         else:
             if quantity:
                 item.quantity = quantity
@@ -69,3 +71,37 @@ class CartItemsListCreateAPIView(generics.ListCreateAPIView):
 
             item.save()
             return Response({"detail":"Items Updated"})
+
+
+class CartItemUpdateAPIView(generics.RetrieveUpdateAPIView):
+    permission_classes = [AllowAny]
+    serializer_class = CartItemSerializer
+    http_method_names = ["patch"]
+    lookup_field = "id"
+
+    def get_queryset(self):
+        cart = get_cart(self.request)
+        if not cart:
+            return Response({"detail":"User or cart-id required"})
+
+        return CartItem.objects.filter(cart=cart)
+
+
+class CatItemDestroyAPIView(APIView):
+    permission_classes = [AllowAny]
+
+    def post(self, request, *args, **kwargs):
+        cart = get_cart(self.request)
+        if not cart:
+            return Response({"detail":"User or cart-id required"})
+
+        _id = request.data.get("id")
+        color_id = request.data.get("color_id", None)
+        variant_id = request.data.get("variant_id", None)
+
+        query_condition = Q(id=_id) | Q(product__id=_id, color__id=color_id, variant__id=variant_id)
+
+        cart_item = get_object_or_404(CartItem, query_condition, cart=cart)
+        cart_item.delete()
+
+        return Response({"details":"Item Removed."})
