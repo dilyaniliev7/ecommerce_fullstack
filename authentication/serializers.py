@@ -3,6 +3,7 @@ from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainSerializer
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from cart.helpers import merge_carts
 
 def validate_image_file(file):
     max_size = 2 * 1024 * 1024
@@ -21,6 +22,20 @@ class UserModelSerializer(serializers.ModelSerializer):
 
 
 class CustomTokenObtainPairSerializer(TokenObtainSerializer):
+    def validate(self, attrs):
+        data =  super().validate(attrs)
+        user = self.user
+        request = self.context.get("request", None)
+        cart_id = None
+        if request:
+            cart_id = request.headers.get("cart-id", None)
+
+        if cart_id:
+            merge_carts(user, cart_id)
+
+        return data
+
+
     @classmethod
     def get_token(cls, user):
         token = super().get_token(user=user)
