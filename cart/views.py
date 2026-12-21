@@ -95,11 +95,12 @@ class CatItemDestroyAPIView(APIView):
         if not cart:
             return Response({"detail":"User or cart-id required"})
 
-        _id = request.data.get("id")
+        cartItem_id = request.data.get("id")
+        product_id = request.data.get("product_id")
         color_id = request.data.get("color_id", None)
         variant_id = request.data.get("variant_id", None)
 
-        query_condition = Q(id=_id) | Q(product__id=_id, color__id=color_id, variant__id=variant_id)
+        query_condition = Q(id=cartItem_id) | Q(product__id=product_id, color__id=color_id, variant__id=variant_id)
 
         cart_item = get_object_or_404(CartItem, query_condition, cart=cart)
         cart_item.delete()

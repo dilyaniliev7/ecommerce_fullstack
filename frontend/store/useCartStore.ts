@@ -2,15 +2,15 @@ import { create } from 'zustand'
 import { persist } from "zustand/middleware"
 
 type CartItem = {
-    productId: string | number,
-    colorId?: string | number,
-    variantId?: string | number,
+    productId: string | number | null,
+    colorId?: string | number | null,
+    variantId?: string | number | null,
 }
 
 type StoreCartItem = {
-    productId: string | number,
-    colorId?: string | number,
-    variantId?: string | number,
+    productId: string | number | null,
+    colorId?: string | number | null,
+    variantId?: string | number | null,
     quantity: number
 
 }
@@ -35,7 +35,7 @@ const cartStoreInitializer: StateCreator<CartStore, (["zustand/persist", unknow]
         getItem: (item: CartItem) => get().cart.find(e=>AreCartItemsSame(e, item)),
         setCart: (items: StoreCartItem[]) => set({cart:items}),
         addToCart: (item: CartItem, quantity?: number) => set((state)=>{ const existing = state.cart.find(i=>AreCartItemsSame(i,item)) if (existing){
-            return {cart: state.cart.map((i: StoreCartItem)=> AreCartItemsSame(i, item) ? {...i, quantity: quantity || 1}: i )}
+            return {cart: state.cart.map((i: StoreCartItem)=> AreCartItemsSame(i, item) ? {...i, i.quantity + (quantity: quantity || 1)}: i )}
            } else {
             return {cart: [...state.cart, {...item, quantity: quantity || 1}]}
            }

@@ -2,11 +2,16 @@
 import { setAuthStore } from "@/lib/auth"
 import Link from "next/link"
 import { BsCart2 } from "react-icons/bs"
+import { BACKEND_URL } from "@/lib/constants"
+import { useAuthStore } from "@/store/useAuthStore"
+import { useEffect } from "react"
+import { getCartItems } from "@/lib/cart"
 
 export default function Navbar() {
     const {user, isAuthenticated} = useAuthStore()
     useEffect(() => {
         setAuthStore()
+        getCartItems()
     }, [])
 	return (
 		<header className="w-full border-b border-[#ddd] py-1 relative bg-white">
