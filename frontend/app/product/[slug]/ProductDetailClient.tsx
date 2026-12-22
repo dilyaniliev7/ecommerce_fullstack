@@ -9,11 +9,16 @@ import { useRef } from "react"
 import { useWishlistStore } from "@/store/useWishlistStore"
 
 export default function ProductDetailPage({ product }: { product: Record<string, any> | null }) {
+    const {cart, isInCart, getItem} = useCartStore()
 
     const [color, setColor] = useState<Record<string, string>>(product?.colors?.[0] || null)
     const [variant, setVariant] = useState<Record<string, string>>(product?.variants?.[0] || null)
-    const [quantity, setQuantity] = useState(1)
     const thumbnailRef = useRef<HTMLImageElement>(null)
+
+    const cartItem = useMemo(() => getItem({productId: product?.id, colorId:color?.id, variantId: variant?.id}), [cart, product])
+    const [isItemInCart, setIsItemInCart] = useState(false)
+    useEffect(()=> setIsItemInCart(isInCart({productId: product?.id, colorId:color?.id, variantId: variant?.id}), [color, variant, product, cart]))
+    const [quantity, setQuantity] = useState(cartItem?.quantity || 1)
 
     const {wishlist} = useWishlistStore()
 
@@ -154,9 +159,11 @@ export default function ProductDetailPage({ product }: { product: Record<string,
 
 						{/* Action buttons */}
 						<div className="flex flex-col w-full mt-3 gap-3 [&_button]:w-full">
-							<button className="custom-btn bg-sky-600 hover:bg-sky-700 gap-3 text-white">
+							{isItemInCart ? <button onClick={()=> {removeFromCart({id: null, product_id:product?.id, color_id:color?.id || null, variant_id:variant?.id || null})}} className="custom-btn bg-rose-600 hover:bg-rose-700 gap-3 text-white">
+								Remove From Cart <BsCartXFill size={18} />
+							</button> : <button onClick={()=> {addToCart({product_id:product?.id, color_id:color?.id || null, variant_id:variant?.id || null, quantity:quantity})}} className="custom-btn bg-sky-600 hover:bg-sky-700 gap-3 text-white">
 								Add to Cart <FaCartPlus size={18} />
-							</button>
+							</button>}
 							{
                                 wishlist.has(product.id) ?
                                     <button onClick={()=> removeFromWishlist(product.id) className="custom-btn bg-rose-600 hover:bg-rose-700 gap-3 text-white">

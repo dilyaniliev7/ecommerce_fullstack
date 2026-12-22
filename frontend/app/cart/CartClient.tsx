@@ -17,11 +17,17 @@ export default function CartClient() {
 		total: 0,
 
     })
-    useEffect(() => {
+
+    const refreshCart = () => {
         getCartItems().then(res: =>{
+            if (res.error) return
             setCartItems(res.data?.items)
             setCartSummary(res.data?.summary)
         })
+    }
+
+    useEffect(() => {
+        refreshCart()
     }, [third])
 
 	return (
@@ -49,24 +55,7 @@ export default function CartClient() {
 												<img className="h-20 w-20 rounded object-cover object-center" src={getBackendAbsoluteUrl(item.image)} alt={item.title} />
 											</Link>
 
-											{/* Quantity controls */}
-											<div className="flex items-center justify-between md:order-3 md:justify-end">
-												<div className="flex justify-center items-center w-40 gap-2">
-													<button type="button">
-														<BiMinus />
-													</button>
-													<input type="number" className="w-15 text-black hide-arrows" defaultValue={item.quantity} min="1" max={item.product.stock_quantity} />
-													<button type="button">
-														<BiPlus />
-													</button>
-													<button className="custom-btn text-white bg-sky-600">
-														<IoReload />
-													</button>
-												</div>
-												<div className="text-end md:order-4 md:w-32">
-													<p className="text-base font-bold text-gray-900">${item.total_price}</p>
-												</div>
-											</div>
+											<QuantityControls item={items} refreshCart={refreshCart}/>
 
 											{/* Product info */}
 											<div className="w-full min-w-0 flex-1 space-y-4 md:order-2 md:max-w-md">
@@ -85,7 +74,9 @@ export default function CartClient() {
 														<TbHeartPlus className="mr-2" />
 														Add to Wishlist
 													</button>}
-													<button type="button" className="inline-flex items-center text-sm font-medium text-rose-600 hover:underline">
+													<button onClick={async()=> {
+                                                        await removeFromCart({id:item.id, product_id: item.product.id, color_id:item.color?.id || item.color ||null, variant_id: item.variant?.id || item.variant || null})
+                                                     }} type="button" className="inline-flex items-center text-sm font-medium text-rose-600 hover:underline">
 														<TbTrash className="mr-2" />
 														Remove
 													</button>
