@@ -159,8 +159,21 @@ export default function ProductDetailPage({ product }: { product: Record<string,
 
 						{/* Action buttons */}
 						<div className="flex flex-col w-full mt-3 gap-3 [&_button]:w-full">
-							{isItemInCart ? <button onClick={()=> {removeFromCart({id: null, product_id:product?.id, color_id:color?.id || null, variant_id:variant?.id || null})}} className="custom-btn bg-rose-600 hover:bg-rose-700 gap-3 text-white">
-								Remove From Cart <BsCartXFill size={18} />
+							{isItemInCart ? <button onClick={()=> {
+                                if(quantity != cartItem.quantity){
+                                    addToCart({product_id:product?.id, color_id:color?.id || null, variant_id:variant?.id || null, quantity:quantity})
+                                } else {
+                                    removeFromCart({id: null, product_id:product?.id, color_id:color?.id || null, variant_id:variant?.id || null})}}
+                                }
+                                className={`custom-btn ${quantity != cartItem?.quantity ? "bg-sky-600 hover:bg-sky-700" : "bg-rose-600 hover:bg-rose-700"} gap-3 text-white`}>
+								{quantity != cartItem?.quantity ?
+                                    <>
+                                        Update Cart Item <BsCartFill size={18} />
+                                    </>
+                                :   <>
+                                        Remove From Cart <BsCartXFill size={18} />
+                                    </>
+                                    }
 							</button> : <button onClick={()=> {addToCart({product_id:product?.id, color_id:color?.id || null, variant_id:variant?.id || null, quantity:quantity})}} className="custom-btn bg-sky-600 hover:bg-sky-700 gap-3 text-white">
 								Add to Cart <FaCartPlus size={18} />
 							</button>}

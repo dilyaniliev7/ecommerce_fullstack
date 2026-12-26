@@ -61,6 +61,7 @@ export default function CartClient() {
 											<div className="w-full min-w-0 flex-1 space-y-4 md:order-2 md:max-w-md">
 												<Link href={`/product/${item.product.slug}`}>
 													<p className="text-base mb-1 font-medium text-gray-900 hover:underline">{item.title}</p>
+													<p className="mb-3 text-sm font-normal text-gray-600">{item.color && "Color:"} {item.color?.name} {item.variant && "Variant:"} {item.variant?.name}</p>
 													<p className="mb-3 text-sm font-medium text-gray-900">${item.price}</p>
 												</Link>
 

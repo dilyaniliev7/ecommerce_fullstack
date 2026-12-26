@@ -55,13 +55,9 @@ class CartItemsListCreateAPIView(generics.ListCreateAPIView):
             variant = Variant.objects.filter(id=variant_id).first()
 
 
-        item, created = CartItem.objects.get_or_create(product=product, cart=cart, color=color, variant=variant)
-
-        if quantity:
-            item.quantity = quantity
+        item, created = CartItem.objects.get_or_create(product=product, cart=cart, color=color, variant=variant, defaults={"quantity":quantity})
 
         if created:
-            item.save()
             return Response({"detail":"Added to cart."}, status=201)
         else:
             if quantity:

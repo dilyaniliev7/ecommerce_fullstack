@@ -35,7 +35,7 @@ const cartStoreInitializer: StateCreator<CartStore, (["zustand/persist", unknow]
         getItem: (item: CartItem) => get().cart.find(e=>AreCartItemsSame(e, item)),
         setCart: (items: StoreCartItem[]) => set({cart:items}),
         addToCart: (item: CartItem, quantity?: number) => set((state)=>{ const existing = state.cart.find(i=>AreCartItemsSame(i,item)) if (existing){
-            return {cart: state.cart.map((i: StoreCartItem)=> AreCartItemsSame(i, item) ? {...i, i.quantity + (quantity: quantity || 1)}: i )}
+            return {cart: state.cart.map((i: StoreCartItem)=> AreCartItemsSame(i, item) ? {...i, quantity: quantity || (i.quantity + 1)}: i )}
            } else {
             return {cart: [...state.cart, {...item, quantity: quantity || 1}]}
            }
